@@ -50,6 +50,8 @@
 
 ---
 
+由 [Amethyst Cosmos](https://github.com/amethyst-cosmos/kantu-chaizhao) 维护。可以在 GitHub [查看历史版本](https://github.com/amethyst-cosmos/kantu-chaizhao/releases)，也可以[反馈问题](https://github.com/amethyst-cosmos/kantu-chaizhao/issues/new/choose)。反馈时请注明技能版本、使用的模型和出现偏差的步骤，避免附上私人照片或账号信息。
+
 技能免费，无需自建后台。读图和生图可能消耗 WorkBuddy 积分。只要提示词时可跳过生图。
 
 原图由 Joe Haupt 拍摄，来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3AVintage_General_Electric_5-Transistor_Radio%2C_Model_677_%28Red%29%2C_GE%27s_First_Commerically_Produced_Transistor_Radio%2C_Made_in_the_USA%2C_Circa_1955_%288970945701%29.jpg)，按 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 使用。对照图将网页缩略图放大排版。

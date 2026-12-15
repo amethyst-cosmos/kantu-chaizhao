@@ -3,7 +3,9 @@ name: kantu-chaizhao
 description: 在 WorkBuddy 当前任务内从参考图反推提示词、辨认产品和部件、提取七层风格或换主体复用。适用于图片逆生成、低清图复原、匿名文生图对照、image to prompt 与 style transfer prompt。只在用户要求时生成图。普通识物问答、OCR 和无参考风格的普通文生图不触发。
 metadata:
   displayName: 看图拆招 · 图片逆生成
-  version: "1.3.1"
+  version: "1.3.2"
+  author: amethyst-cosmos
+  repository: https://github.com/amethyst-cosmos/kantu-chaizhao
 ---
 
 # 看图拆招 · 图片逆生成

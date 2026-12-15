@@ -80,6 +80,10 @@ def verify(version, data):
     live = info["latestVersion"]["version"]
     print(f"GitHub v{version} / SkillHub @{OWNER}/{SLUG} v{live}")
     check(version == live, "Versions differ. Check the approval and release status.")
+    overview = info["skill"].get("overviewMd") or ""
+    expected_text = (ROOT / "SkillHub.md").read_text(encoding="utf-8")
+    check(overview.strip().replace("\r\n", "\n") == expected_text.strip(),
+          "Published overview differs from SkillHub.md")
     files = fetch("/files?version=" + version)
     check(files["version"] == version, "Unexpected response version")
     expected = {"SKILL.md": sha256(data).hexdigest()}

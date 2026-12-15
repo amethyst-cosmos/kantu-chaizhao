@@ -1,6 +1,6 @@
 # 看图拆招 · 图片逆生成
 
-[![打包检查](https://github.com/amethyst-cosmos/kantu-chaizhao/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/amethyst-cosmos/kantu-chaizhao/actions/workflows/release.yml) [![问题](https://img.shields.io/github/issues/amethyst-cosmos/kantu-chaizhao?label=Issues)](https://github.com/amethyst-cosmos/kantu-chaizhao/issues)
+[![打包检查](https://github.com/amethyst-cosmos/kantu-chaizhao/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/amethyst-cosmos/kantu-chaizhao/actions/workflows/release.yml) [![线上版本核对](https://github.com/amethyst-cosmos/kantu-chaizhao/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/amethyst-cosmos/kantu-chaizhao/actions/workflows/verify.yml) [![问题](https://img.shields.io/github/issues/amethyst-cosmos/kantu-chaizhao?label=Issues)](https://github.com/amethyst-cosmos/kantu-chaizhao/issues)
 
 把一张照片变成可以改写的提示词。留下喜欢的构图和光线，换个颜色或换个场景，再用文字画一张新的。
 
@@ -29,6 +29,12 @@
 ## 产品维护
 
 由 [Amethyst Cosmos](https://github.com/amethyst-cosmos) 维护。安装只需一个 `SKILL.md`，无需自建后台。
+
+| 要了解什么 | 在哪里看 |
+| --- | --- |
+| 发布包有无异常 | 上方打包徽章显示主分支的最近检查结果，正式附件在 [Releases](https://github.com/amethyst-cosmos/kantu-chaizhao/releases) |
+| SkillHub 和源码是否一致 | 线上核对徽章显示最近一次手动检查的结果，包含文件摘要和两项审核状态 |
+| 哪些体验仍需改进 | [未关闭的问题](https://github.com/amethyst-cosmos/kantu-chaizhao/issues?q=is%3Aissue%20is%3Aopen)。低清样例中观察到的偏差包括孔板材质、旋钮大小和画幅 |
 
 - [版本记录](CHANGELOG.md) · [打包记录](https://github.com/amethyst-cosmos/kantu-chaizhao/actions/workflows/release.yml) · [核对线上版本](https://github.com/amethyst-cosmos/kantu-chaizhao/actions/workflows/verify.yml)
 - [问题列表](https://github.com/amethyst-cosmos/kantu-chaizhao/issues) 记录识别、颜色、部件位置、生成和安装问题。请注明技能版本、宿主和模型，避免上传私人照片或含个人信息的截图。
