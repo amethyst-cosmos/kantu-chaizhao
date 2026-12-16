@@ -40,6 +40,8 @@
 - [问题列表](https://github.com/amethyst-cosmos/kantu-chaizhao/issues) 记录识别、颜色、部件位置、生成和安装问题。请注明技能版本、宿主和模型，避免上传私人照片或含个人信息的截图。
 - [发布步骤](RELEASING.md) 说明怎样从 GitHub 打包、更新原有 SkillHub 条目，并检查两边是否一致。打包检查不评价生成图的还原度。
 
-## 素材来源
+## 开源许可与素材来源
+
+「看图拆招」的技能指令（含已发布的 v1.3.2）、维护脚本和原创文档按 [MIT 许可证](LICENSE) 开源。欢迎使用、修改与分发，请保留版权声明和许可全文。图片、商标与第三方服务不在本许可范围内。
 
 收音机[原图](https://commons.wikimedia.org/wiki/File%3AVintage_General_Electric_5-Transistor_Radio%2C_Model_677_%28Red%29%2C_GE%27s_First_Commerically_Produced_Transistor_Radio%2C_Made_in_the_USA%2C_Circa_1955_%288970945701%29.jpg)由 Joe Haupt 拍摄，使用 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 授权。对照图放大展示缩略图，生成图保留 WorkBuddy 水印。
