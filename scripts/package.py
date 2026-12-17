@@ -20,6 +20,48 @@ def check(condition, error):
         raise ValueError(error)
 
 
+# This project uses a fixed, dependency-free subset of YAML. Fail closed on
+# other layouts instead of accepting malformed or duplicated metadata.
+HEADER = re.compile(
+    r'name: kantu-chaizhao\n'
+    r'description: (?P<description>[^\n]+)\n'
+    r'metadata:\n'
+    r'  displayName: (?P<title>[^\n]+)\n'
+    r'  version: "(?P<version>\d+\.\d+\.\d+)"\n'
+    r'  author: amethyst-cosmos\n'
+    r'  repository: https://github\.com/amethyst-cosmos/kantu-chaizhao\n'
+)
+STYLE = {
+    "overall": "medium rendering",
+    "palette": "tone base primary accent limits",
+    "light": "direction shadows highlights grain",
+    "composition": "aspect layout view depth space",
+    "materials": "surface edges scale linework pattern",
+    "typography": "primary secondary hierarchy alignment",
+    "reuse": "keep avoid seed",
+}
+
+
+def unique_object(pairs):
+    obj = dict(pairs)
+    check(len(pairs) == len(obj), "Duplicate style field")
+    return obj
+
+
+def validate_style(style):
+    check(isinstance(style, dict) and style.keys() == STYLE.keys(), "Inconsistent style fields")
+    for section, fields in STYLE.items():
+        block = style[section]
+        check(isinstance(block, dict) and set(block) == set(fields.split()),
+              f"Invalid keys in {section}")
+        for key, value in block.items():
+            if key in ("keep", "avoid"):
+                valid = isinstance(value, list) and all(isinstance(x, str) for x in value)
+            else:
+                valid = value is None or isinstance(value, str)
+            check(valid, f"Invalid type for {section}.{key}")
+
+
 def validate():
     check(not SKILL.is_symlink() and SKILL.is_file(), "Missing regular SKILL.md")
     data = SKILL.read_bytes()
@@ -27,19 +69,21 @@ def validate():
     parts = text.split("---\n", 2)
     check(len(parts) == 3 and parts[0] == "", "Missing front matter")
     head, body = parts[1:]
-    check(head.splitlines().count("name: " + SLUG) == 1, "Incorrect skill name")
-    check(re.search(r"(?m)^description: \S.+$", head), "Missing description")
-    check("metadata:\n" in head, "Missing metadata")
-    versions = re.findall(r'(?m)^  version: "(\d+\.\d+\.\d+)"$', head)
-    check(len(versions) == 1, "Expected exactly one metadata version")
-    version = versions[0]
-    check("# 看图拆招" in body and "ImageGen" in body, "Missing skill instructions")
-    fenced = re.search(r"```json\n(.*?)\n```", body, re.S)
-    check(fenced, "Missing style JSON")
-    style = json.loads(fenced[1])
-    check(set(style) == {"overall", "palette", "light", "composition", "materials",
-                         "typography", "reuse"}, "Inconsistent style fields")
-    for file in (SKILL, ROOT / "README.md", ROOT / "SkillHub.md", ROOT / "CHANGELOG.md"):
+    meta = HEADER.fullmatch(head)
+    check(meta, "Unexpected skill metadata or indentation")
+    for field in ("description", "title"):
+        value = meta[field]
+        check(re.fullmatch(r'[\u4e00-\u9fff][^\x00-\x1f]*', value)
+              and not re.search(r':(?:\s|$)|\s#', value) and len(value) <= 1024,
+              f"Invalid YAML plain text for {field}")
+    version = meta["version"]
+    check(body.startswith("\n# " + meta["title"] + "\n") and "ImageGen" in body,
+          "Missing instructions or inconsistent title")
+    examples = re.findall(r"```json\n(.*?)\n```", body, re.S)
+    check(len(examples) == 1, "Expected exactly one style JSON")
+    validate_style(json.loads(examples[0], object_pairs_hook=unique_object))
+    for file in (SKILL, ROOT / "README.md", ROOT / "SkillHub.md", ROOT / "CHANGELOG.md",
+                 ROOT / "assets" / "radio-prompt.txt"):
         content = file.read_text(encoding="utf-8")
         check(not re.search(r"file://|/Users/|/home/|[A-Z]:\\Users\\|gh[pousr]_[a-zA-Z0-9]{30,}", content),
               f"Check for private paths or credentials in {file.name}")
