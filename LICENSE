@@ -1,21 +1,39 @@
-MIT License
+# 看图拆招 3.0 使用许可
 
-Copyright (c) 2026 amethyst-cosmos
+© 2026 amethyst-cosmos（紫宝星球）
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+**允许署名接单与作品变现。转售技能、对外付费集成或免署名，须事先取得许可方书面授权。**
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## 适用范围
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+本许可适用于「看图拆招」3.0.0 新增且由许可方享有权利的原创指令文本、示例和文档，包括视频分镜、参考帧选择与图文交付的具体表述。既有 MIT 内容仍按原许可使用。通用方法、独立创作的实现和法律允许的使用不受本许可限制。
+
+## 正常使用
+
+在遵守本许可的条件下，许可方授予个人和组织全球范围、在相关权利保护期内有效、免费、非独占且不可转授权的许可。你可在本地或组织内部安装、运行、备份和调整本技能。可使用本技能完成个人创作、企业内部工作、广告制作和付费委托，可销售或发布据此制作的作品。可向客户交付提示词、报告或成片。
+
+## 使用声明
+
+每份拆解成果应附一次清晰可读的使用声明。推荐使用下列原文，也可使用准确保留产品名、版本和提供方的等义表述。
+
+> 本次拆解使用了「看图拆招 3.0」，由紫宝星球提供。
+
+对外展示、发布或交付时应保留声明。图文报告可放在页脚或末尾。提示词、结构化数据可放在随附说明中。成片或图像可放在片尾、作品简介、配文或随附交付说明中，无须遮挡画面。成组交付可在一份明确覆盖整组的说明中标注。不得暗示许可方代为创作、审核或背书。
+
+## 另行授权
+
+可以分享官方条目链接。非商业分享完整、未改动的原包时请保留本许可及全部署名，注明官方来源。未经许可方事先书面同意，不得转售受本许可约束的技能、将其换名上架、分发含有实质性新增原文的改编包或再许可。不得将其嵌入面向他人的收费产品、付费插件、会员功能或收费接口，供他人自行调用。免除上述使用声明也须事先取得书面同意。
+
+客户付费购买你制作的成品属于允许的委托创作。客户付费获得自行调用本技能的能力属于付费集成。技能市场根据许可方与平台之间的协议进行的展示、分发和运行不受本段限制。
+
+## 权利与责任
+
+本许可不主张用户素材或作品的所有权，也不授予第三方素材、肖像、音乐、字体或商标的使用权。使用者应确认素材和输出的使用依据，遵守所用平台及模型的适用条款。违反本许可的，应停止超出授权范围的使用、纠正遗漏的声明，并依法承担相应责任。法律另有规定的，从其规定。
+
+## 仓库内的许可边界
+
+以上条款适用于 skills/kantu-chaizhao/SKILL.md、SkillHub.md、README.md 及相关文档中 3.0.0 新增的原创技能指令、示例与说明。
+
+v1.4.1 及此前已按 MIT 授权的内容（包括后续版本沿用的部分）保留原许可。维护脚本、测试和自动化配置继续适用 MIT。原文见 LICENSES/MIT.txt。旧版许可不因本次更新而改变。
+
+第三方素材、品牌标识和外部服务的权利由各自权利人保留。示例图片的来源与许可说明见 README.md。

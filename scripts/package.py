@@ -25,9 +25,14 @@ def check(condition, error):
 HEADER = re.compile(
     r'name: kantu-chaizhao\n'
     r'description: (?P<description>[^\n]+)\n'
+    r'slug: kantu-chaizhao\n'
+    r'displayName: (?P<title>[^\n]+)\n'
+    r'version: "(?P<version>\d+\.\d+\.\d+)"\n'
+    r'summary: (?P<summary>[^\n]+)\n'
+    r'license: LicenseRef-Kantu-Chaizhao-3\.0\n'
     r'metadata:\n'
-    r'  displayName: (?P<title>[^\n]+)\n'
-    r'  version: "(?P<version>\d+\.\d+\.\d+)"\n'
+    r'  displayName: (?P=title)\n'
+    r'  version: "(?P=version)"\n'
     r'  author: amethyst-cosmos\n'
     r'  repository: https://github\.com/amethyst-cosmos/kantu-chaizhao\n'
 )
@@ -71,7 +76,7 @@ def validate():
     head, body = parts[1:]
     meta = HEADER.fullmatch(head)
     check(meta, "Unexpected skill metadata or indentation")
-    for field in ("description", "title"):
+    for field in ("description", "title", "summary"):
         value = meta[field]
         check(re.fullmatch(r'[\u4e00-\u9fff][^\x00-\x1f]*', value)
               and not re.search(r':(?:\s|$)|\s#', value) and len(value) <= 1024,
@@ -79,6 +84,18 @@ def validate():
     version = meta["version"]
     check(body.startswith("\n# " + meta["title"] + "\n") and "ImageGen" in body,
           "Missing instructions or inconsistent title")
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    terms, separator, scope = license_text.partition("\n## 仓库内的许可边界")
+    legacy = (ROOT / "LICENSES" / "MIT.txt").read_text(encoding="utf-8").strip()
+    check(separator and "LICENSES/MIT.txt" in scope and "书面授权" in terms,
+          "Missing license scope")
+    check(terms.strip() in body and body.rstrip().endswith(legacy) and legacy.startswith("MIT License"),
+          "Package must include the complete 3.0 terms and the original MIT notice")
+    credit = "本次拆解使用了「看图拆招 3.0」，由紫宝星球提供。"
+    for document in (body, (ROOT / "SkillHub.md").read_text(encoding="utf-8"),
+                     (ROOT / "README.md").read_text(encoding="utf-8")):
+        check(credit in document and "付费集成" in document and "书面授权" in document,
+              "Missing credit or commercial use disclosure")
     examples = re.findall(r"```json\n(.*?)\n```", body, re.S)
     check(len(examples) == 1, "Expected exactly one style JSON")
     validate_style(json.loads(examples[0], object_pairs_hook=unique_object))
